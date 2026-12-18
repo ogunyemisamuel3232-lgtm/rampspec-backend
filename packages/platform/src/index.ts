@@ -16,6 +16,7 @@ export * from "./rules/registry.js";
 export * from "./rules/assertions.js";
 export * from "./scenarios/compiler.js";
 export * from "./suites/registry.js";
+export * from "./suites/service.js";
 export * from "./policy/engine.js";
 export * from "./workflow/foundation.js";
 export * from "./runs/service.js";
