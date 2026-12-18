@@ -21,6 +21,7 @@ import {
   readiness,
   RunQuotaManager,
   RunService,
+  validateScenario,
   type CapabilityProbe,
   type GeneratedReport,
   type HealthCheck,
@@ -37,6 +38,7 @@ const version = "0.1.0";
 export const defaultBodyBudgets = {
   health: 0,
   runs: 32_768,
+  scenarios: 32_768,
   version: 0,
   webhook: 65_536,
   verification: 16_384,
@@ -458,6 +460,20 @@ export function createApiHandler(
           "text/plain; version=0.0.4; charset=utf-8",
         );
         response.end(metrics.toPrometheusText());
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/v1/scenarios/validate") {
+        routeTemplate = "/v1/scenarios/validate";
+        actorClass = "authenticated";
+        metrics.increment("api_requests_total", {
+          operation: "scenarios_validate",
+        });
+        const organizationId = request.headers["x-rampspec-organization"];
+        if (typeof organizationId !== "string")
+          throw new Error("X-RampSpec-Organization is required.");
+        const body = await readJson(request, defaultBodyBudgets.scenarios);
+        const result = validateScenario(body);
+        sendJson(response, 200, result);
         return;
       }
       if (request.method === "POST" && url.pathname === "/v1/reference-runs") {

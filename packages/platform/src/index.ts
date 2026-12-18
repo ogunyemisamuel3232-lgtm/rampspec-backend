@@ -15,6 +15,7 @@ export * from "./specs/diff.js";
 export * from "./rules/registry.js";
 export * from "./rules/assertions.js";
 export * from "./scenarios/compiler.js";
+export * from "./scenarios/validator.js";
 export * from "./suites/registry.js";
 export * from "./policy/engine.js";
 export * from "./workflow/foundation.js";
